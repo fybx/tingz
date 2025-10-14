@@ -1,0 +1,11 @@
+.git
+.gitignore
+*.md
+data/
+docs/
+deploys/
+.env
+.env.example
+docker-compose.yml
+Makefile
+

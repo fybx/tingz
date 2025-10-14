@@ -1,0 +1,12 @@
+bin/
+data/
+docs/
+deploys/
+.env*
+!.env.example
+!.env.development
+*.db
+*.db-wal
+*.db-shm
+*.tar.gz
+

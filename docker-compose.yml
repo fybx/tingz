@@ -1,0 +1,14 @@
+services:
+  server:
+    build: .
+    container_name: tingz-server
+    restart: unless-stopped
+    env_file: .env.development
+    volumes:
+      - ./data:/data
+      - ./docs:/var/www/docs
+      - ./deploys:/var/www/deploys
+    ports:
+      - "${HOST}:${PORT}:8080"
+    user: "1000:1000"
+
