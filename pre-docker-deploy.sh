@@ -34,9 +34,10 @@ echo "4. Create and set permissions for volumes"
 mkdir -p volumes/data volumes/docs volumes/deploys
 chown -R tingz:tingz volumes
 
-echo "5. Create .env.development file"
+echo "5. Create .env.tmp file"
+ADMIN_TOKEN=$(openssl rand -hex 16)
 cat > .env.tmp << EOF
-#ADMIN_TOKEN=
+ADMIN_TOKEN=${ADMIN_TOKEN}
 HOST=127.0.0.1
 PORT=8080
 UID=${GID}

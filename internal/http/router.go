@@ -23,6 +23,7 @@ func NewRouter(cfg *config.Config, userMgr *user.Manager, deployMgr *deploy.Mana
 	mux.Handle("DELETE /api/v1/auth", adminAuth(http.HandlerFunc(server.handleAuthDelete)))
 	mux.Handle("POST /api/v1/deploy", userAuth(maxBytes(http.HandlerFunc(server.handleDeploy))))
 	mux.HandleFunc("GET /api/v1/status", server.handleStatus)
+	mux.HandleFunc("GET /api/hello", server.handleHello)
 
 	return LoggingMiddleware(logger)(mux)
 }
